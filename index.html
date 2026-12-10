@@ -1,0 +1,147 @@
+<!-- ===== Abanoub Nasser | Animated Portfolio (Blogger-ready) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+#abp{--bg:#070b14;--bg2:#0d1424;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);--text:#e8ecf5;--muted:#8e99b3;--gold:#f5c26b;--teal:#2dd4bf;--violet:#8b5cf6;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(1200px 700px at 10% -10%,#16213d 0%,transparent 60%),radial-gradient(900px 600px at 110% 20%,#1d1638 0%,transparent 60%),var(--bg);color:var(--text);font-family:'Poppins',system-ui,sans-serif;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;min-height:100vh}
+#abp *{box-sizing:border-box;margin:0;padding:0}
+#abp a{color:inherit;text-decoration:none}
+#abp img{max-width:100%;display:block}
+#abp .ar{font-family:'Cairo',sans-serif}
+#abp #abp-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7}
+#abp .abp-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold),var(--violet));z-index:50;box-shadow:0 0 12px var(--gold)}
+#abp .abp-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(245,194,107,.13),transparent 65%);transform:translate(-50%,-50%);z-index:0;transition:opacity .4s}
+#abp nav{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px 6%;transition:all .4s}
+#abp nav.scrolled{background:rgba(7,11,20,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 6%}
+#abp .logo{font-weight:800;font-size:20px;letter-spacing:.5px}
+#abp .logo span{background:linear-gradient(90deg,var(--gold),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+#abp nav ul{display:flex;gap:26px;list-style:none}
+#abp nav ul a{font-size:14px;color:var(--muted);position:relative;transition:color .3s}
+#abp nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:width .3s}
+#abp nav ul a:hover{color:var(--text)}
+#abp nav ul a:hover::after{width:100%}
+#abp .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:50px;font-weight:600;font-size:15px;transition:transform .25s,box-shadow .3s,background .3s;cursor:pointer;border:1px solid transparent}
+#abp .btn-primary{background:linear-gradient(135deg,var(--gold),#f0a04b);color:#1a1205;box-shadow:0 10px 30px -10px rgba(245,194,107,.6)}
+#abp .btn-primary:hover{box-shadow:0 18px 40px -8px rgba(245,194,107,.8)}
+#abp .btn-ghost{border-color:var(--line);color:var(--text);background:var(--card)}
+#abp .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+#abp .magnetic{will-change:transform}
+#abp .hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:60px 6% 90px;min-height:86vh}
+#abp .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--line);border-radius:50px;background:var(--card);font-size:13px;color:var(--muted);margin-bottom:22px}
+#abp .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 var(--teal);animation:abp-pulse 2s infinite}
+#abp h1{font-size:clamp(42px,6vw,76px);font-weight:800;line-height:1.05;letter-spacing:-1px}
+#abp .shine{background:linear-gradient(100deg,#fff 20%,var(--gold) 40%,var(--teal) 60%,#fff 80%);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:abp-shine 5s linear infinite}
+#abp .role{font-size:clamp(17px,2vw,22px);color:var(--muted);margin:18px 0 8px;min-height:34px}
+#abp .role b{color:var(--gold);font-weight:600}
+#abp .caret{display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:3px;vertical-align:-3px;animation:abp-blink 1s steps(2) infinite}
+#abp .lead{color:var(--muted);max-width:560px;margin-bottom:34px;font-size:15px}
+#abp .cta{display:flex;flex-wrap:wrap;gap:14px}
+#abp .photo-wrap{position:relative;display:flex;justify-content:center;align-items:flex-end;height:560px}
+#abp .ring{position:absolute;width:420px;height:420px;border-radius:50%;border:1px dashed rgba(245,194,107,.35);animation:abp-spin 24s linear infinite}
+#abp .ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold)}
+#abp .ring.r2{width:500px;height:500px;border-color:rgba(45,212,191,.25);animation-duration:36s;animation-direction:reverse}
+#abp .ring.r2::after{background:var(--teal);box-shadow:0 0 18px var(--teal)}
+#abp .blob{position:absolute;bottom:40px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.45),rgba(45,212,191,.2) 60%,transparent 70%);filter:blur(30px);animation:abp-breathe 6s ease-in-out infinite}
+#abp .photo{position:relative;height:540px;width:auto;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:abp-float 6s ease-in-out infinite}
+#abp .badge{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(15,22,40,.75);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);font-size:13px;white-space:nowrap;animation:abp-float 5s ease-in-out infinite}
+#abp .badge strong{display:block;font-size:17px;color:var(--text)}
+#abp .badge i{font-style:normal;font-size:20px}
+#abp .b1{top:70px;left:-10px}
+#abp .b2{top:230px;right:-20px;animation-delay:-2s}
+#abp .b3{bottom:120px;left:0;animation-delay:-4s}
+#abp section{padding:100px 6%;position:relative}
+#abp .head{text-align:center;margin-bottom:60px}
+#abp .label{display:inline-block;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+#abp .label .ar{letter-spacing:0;text-transform:none;color:var(--gold);margin-left:8px;font-size:15px}
+#abp h2{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:-.5px}
+#abp .sub{color:var(--muted);max-width:620px;margin:12px auto 0}
+#abp .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+#abp .rv.in{opacity:1;transform:none}
+#abp .rv-d1{transition-delay:.1s}#abp .rv-d2{transition-delay:.2s}#abp .rv-d3{transition-delay:.3s}
+#abp .about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+#abp .about p{color:var(--muted);font-size:16px;margin-bottom:18px}
+#abp .about p b{color:var(--text);font-weight:600}
+#abp .info{display:grid;gap:14px;margin-top:20px}
+#abp .info div{display:flex;gap:14px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .3s,transform .3s}
+#abp .info div:hover{border-color:var(--gold);transform:translateX(6px)}
+#abp .info span{font-size:12px;color:var(--muted);display:block}
+#abp .info strong{font-weight:500;font-size:15px}
+#abp .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(245,194,107,.2),rgba(45,212,191,.15));font-size:18px;flex-shrink:0}
+#abp .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+#abp .stat{padding:34px 22px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));text-align:center;transition:transform .4s,border-color .4s,box-shadow .4s;transform-style:preserve-3d}
+#abp .stat:hover{border-color:rgba(245,194,107,.5);box-shadow:0 25px 50px -20px rgba(245,194,107,.25)}
+#abp .num{font-size:46px;font-weight:800;background:linear-gradient(135deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+#abp .stat p{color:var(--muted);font-size:14px;margin-top:8px}
+#abp .timeline{position:relative;max-width:880px;margin:0 auto;padding-left:34px}
+#abp .timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold),var(--teal),transparent);transform-origin:top;transform:scaleY(0);transition:transform 1.6s ease}
+#abp .timeline.in::before{transform:scaleY(1)}
+#abp .job{position:relative;margin-bottom:34px;padding:28px 30px;border:1px solid var(--line);border-radius:22px;background:var(--card);transition:transform .4s,border-color .4s}
+#abp .job:hover{border-color:rgba(45,212,191,.4)}
+#abp .job::before{content:"";position:absolute;left:-34px;top:34px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);box-shadow:0 0 14px var(--gold)}
+#abp .job-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#abp .job h3{font-size:20px;font-weight:600}
+#abp .job .co{color:var(--teal);font-weight:500;font-size:15px}
+#abp .date{font-size:13px;padding:5px 14px;border-radius:50px;background:rgba(245,194,107,.12);color:var(--gold);height:fit-content}
+#abp .job ul{list-style:none;margin-top:14px;display:grid;gap:9px}
+#abp .job li{color:var(--muted);font-size:14.5px;padding-left:22px;position:relative}
+#abp .job li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,var(--gold),var(--teal));transform:rotate(45deg)}
+#abp .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+#abp .skill-card{padding:30px;border-radius:24px;border:1px solid var(--line);background:var(--card);transition:transform .15s ease-out;transform-style:preserve-3d;will-change:transform}
+#abp .skill-card h3{font-size:18px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+#abp .chips{display:flex;flex-wrap:wrap;gap:10px}
+#abp .chip{padding:8px 15px;font-size:13.5px;border-radius:50px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);transition:all .3s;cursor:default}
+#abp .chip:hover{background:linear-gradient(135deg,rgba(245,194,107,.25),rgba(45,212,191,.2));border-color:transparent;transform:translateY(-3px);box-shadow:0 8px 18px -8px var(--gold)}
+#abp .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#abp .card{padding:30px;border-radius:24px;border:1px solid var(--line);background:var(--card);transition:transform .4s,border-color .4s;transform-style:preserve-3d}
+#abp .card:hover{border-color:rgba(139,92,246,.5)}
+#abp .card h3{font-size:19px;margin-bottom:6px}
+#abp .card p{color:var(--muted);font-size:14.5px}
+#abp .cert-list{display:grid;gap:14px}
+#abp .cert{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+#abp .cert:hover{transform:translateX(-6px);border-color:var(--teal)}
+#abp .cert strong{font-weight:500;font-size:15px;display:block}
+#abp .cert small{color:var(--muted);font-size:13px}
+#abp .cert em{font-style:normal;font-size:12px;color:var(--gold);border:1px solid rgba(245,194,107,.35);padding:4px 10px;border-radius:50px;white-space:nowrap}
+#abp .contact{text-align:center;padding-bottom:120px}
+#abp .contact-box{max-width:820px;margin:0 auto;padding:60px 40px;border-radius:32px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(245,194,107,.08),rgba(139,92,246,.08) 50%,rgba(45,212,191,.07));position:relative;overflow:hidden}
+#abp .contact-box::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,194,107,.25),transparent 70%);top:-120px;right:-80px;animation:abp-breathe 7s ease-in-out infinite}
+#abp .contact h2{position:relative}
+#abp .contact p.sub{position:relative;margin-bottom:34px}
+#abp .links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;position:relative}
+#abp footer{text-align:center;color:var(--muted);font-size:13px;padding:30px;border-top:1px solid var(--line)}
+@keyframes abp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes abp-spin{to{transform:rotate(360deg)}}
+@keyframes abp-breathe{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+@keyframes abp-shine{to{background-position:250% center}}
+@keyframes abp-blink{to{visibility:hidden}}
+@keyframes abp-pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.6)}70%{box-shadow:0 0 0 10px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+@media (max-width:900px){#abp nav ul{display:none}#abp .hero{grid-template-columns:1fr;text-align:center;padding-top:30px}#abp .eyebrow,#abp .lead{margin-left:auto;margin-right:auto}#abp .cta{justify-content:center}#abp .photo-wrap{height:460px}#abp .photo{height:440px}#abp .ring{width:320px;height:320px}#abp .ring.r2{width:390px;height:390px}#abp .b1{left:0}#abp .b2{right:0}#abp .about,#abp .edu-grid,#abp .skills{grid-template-columns:1fr}#abp .stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){#abp section{padding:70px 5%}#abp .stats{grid-template-columns:1fr}#abp .badge{font-size:12px}#abp .b3{display:none}#abp .timeline{padding-left:26px}#abp .job::before{left:-26px}#abp .contact-box{padding:40px 22px}}
+@media (prefers-reduced-motion:reduce){#abp *,#abp *::before,#abp *::after{animation:none!important;transition:none!important}#abp .rv{opacity:1;transform:none}}
+@media (hover:none){#abp .abp-glow{display:none}}
+</style>
+<div id="abp">
+<canvas id="abp-canvas"></canvas>
+<div class="abp-progress" id="abp-progress"></div>
+<div class="abp-glow" id="abp-glow"></div>
+<nav id="abp-nav"><div class="logo">AN<span>.</span></div><ul><li><a href="#abp-about">About</a></li><li><a href="#abp-exp">Experience</a></li><li><a href="#abp-skills">Skills</a></li><li><a href="#abp-edu">Education</a></li><li><a href="#abp-contact">Contact</a></li></ul></nav>
+<header class="hero"><div><div class="eyebrow"><span class="dot"></span> Available for HR opportunities · Cairo, Egypt</div><h1>Hi, I'm <span class="shine">Abanoub Nasser</span></h1><p class="role">I am an <b id="abp-type"></b><span class="caret"></span></p><p class="lead">HR Specialist with a solid legal background (LL.B.) and hands-on experience in HR operations, employee relations and Egyptian labour law compliance. I turn complex people processes into smooth, compliant, and reliable systems.</p><div class="cta"><a href="#abp-contact" class="btn btn-primary magnetic">Let's Talk <span>→</span></a><a href="#abp-exp" class="btn btn-ghost magnetic">View Experience</a></div></div><div class="photo-wrap"><div class="blob"></div><div class="ring"></div><div class="ring r2"></div><img class="photo" src="abanoub.png" alt="Abanoub Nasser - HR Specialist"><div class="badge b1"><i>👥</i><div><strong>3,500+</strong>Employees supported</div></div><div class="badge b2"><i>⚖️</i><div><strong>LL.B.</strong>Ain Shams University</div></div><div class="badge b3"><i>🧩</i><div><strong>Menaitech</strong>HRIS Expert</div></div></div></header>
+<section id="abp-about"><div class="head rv"><span class="label">About Me <span class="ar">نبذة عني</span></span><h2>Where HR meets the law</h2></div><div class="about"><div class="rv"><p>I'm an HR Specialist at <b>MNT-Halan</b> since 2022, managing HR operations for a workforce of <b>3,500 employees</b> while leading a small team of 2 to 5 to keep full HR coverage.</p><p>My background combines a <b>Bachelor of Laws</b> with practical HR execution: drafting contracts and policies, ensuring compliance with Egyptian labour and social insurance laws, and resolving disputes before they escalate.</p><p>I'm comfortable with the numbers too, turning HRIS and attendance data into reports that support leadership decisions on turnover, hiring and attendance.</p></div><div class="info rv rv-d2"><div><span class="ico">📍</span><div><span>Location</span><strong>Cairo, Egypt</strong></div></div><div><span class="ico">📧</span><div><span>Email</span><strong>abanoubnasser09@gmail.com</strong></div></div><div><span class="ico">📞</span><div><span>Phone</span><strong>01222796956</strong></div></div><div><span class="ico">🌐</span><div><span>Languages</span><strong>Arabic (Native) · English (Good)</strong></div></div></div></div></section>
+<section style="padding-top:20px"><div class="stats"><div class="stat rv"><div class="num"><span class="count" data-to="3500">0</span>+</div><p>Employees supported across HR operations</p></div><div class="stat rv rv-d1"><div class="num"><span class="count" data-to="50">0</span>+</div><p>Pharmacy accounts managed in sales</p></div><div class="stat rv rv-d2"><div class="num"><span class="count" data-to="100">0</span>%+</div><p>Sales targets achieved</p></div><div class="stat rv rv-d3"><div class="num">2–5</div><p>HR team members led at MNT-Halan</p></div></div></section>
+<section id="abp-exp"><div class="head rv"><span class="label">Experience <span class="ar">الخبرات</span></span><h2>My professional journey</h2></div><div class="timeline" id="abp-timeline"><div class="job rv"><div class="job-top"><div><h3>HR Specialist</h3><div class="co">MNT-Halan</div></div><span class="date">2022 – Present</span></div><ul><li>Managed HR operations for 3,500 employees, leading a team of 2 to 5 for full HR coverage.</li><li>Handled social insurance end-to-end: new hires (Form 1), wage changes (Form 2) and terminations (Form 6), coordinating with Social Insurance and Labor Offices.</li><li>Administered medical insurance approvals and employee and dependent additions and deletions.</li><li>Ran ZKTeco biometric attendance, validating attendance and overtime data for payroll.</li><li>Maintained HR workflows and records on Menaitech HRIS, including inter-company and inter-branch transfers.</li><li>Drafted and reviewed employment contracts, offer letters and HR policies in line with Egyptian labour law.</li><li>Generated HR reports on turnover, hiring and attendance to support leadership decisions.</li></ul></div><div class="job rv"><div class="job-top"><div><h3>Medical Sales Representative</h3><div class="co">Eva Pharma</div></div><span class="date">2020 – 2021</span></div><ul><li>Built and maintained relationships with a portfolio of 50+ pharmacy accounts.</li><li>Tracked weekly sales data and prepared strategy reports, achieving 100%+ of sales targets.</li></ul></div><div class="job rv"><div class="job-top"><div><h3>Sales & Assistant Manager</h3><div class="co">Mazaya</div></div><span class="date">2016 – 2017</span></div><ul><li>Supported daily sales operations, coordinated a small sales team and maintained key account relationships.</li></ul></div></div></section>
+<section id="abp-skills"><div class="head rv"><span class="label">Skills <span class="ar">المهارات</span></span><h2>What I bring to the table</h2></div><div class="skills"><div class="skill-card rv tilt"><h3>🤝 Recruitment & Talent</h3><div class="chips"><span class="chip">Full-Cycle Recruitment</span><span class="chip">White & Blue-Collar Sourcing</span><span class="chip">Candidate Screening</span><span class="chip">Interview Coordination</span><span class="chip">Pipeline Building</span><span class="chip">Onboarding</span></div></div><div class="skill-card rv tilt"><h3>⚖️ Employee Relations & Compliance</h3><div class="chips"><span class="chip">Labor Law Compliance</span><span class="chip">Contract Drafting</span><span class="chip">Conflict Resolution</span><span class="chip">Social Insurance (Forms 1, 2 & 6)</span><span class="chip">Labor Office Coordination</span></div></div><div class="skill-card rv tilt"><h3>🛠️ Systems & Operations</h3><div class="chips"><span class="chip">Menaitech HRIS</span><span class="chip">ZKTeco Biometrics</span><span class="chip">Medical Insurance Admin</span><span class="chip">Payroll Support</span><span class="chip">Microsoft Excel</span><span class="chip">HR Reporting</span></div></div><div class="skill-card rv tilt"><h3>📊 Analysis & Languages</h3><div class="chips"><span class="chip">Data Analysis</span><span class="chip">Sales Reporting</span><span class="chip">Arabic (Native)</span><span class="chip">English (Good)</span></div></div></div></section>
+<section id="abp-edu"><div class="head rv"><span class="label">Education <span class="ar">التعليم</span></span><h2>Education & Certifications</h2></div><div class="edu-grid"><div class="card rv"><h3>🎓 Bachelor of Laws (LL.B.)</h3><p>Ain Shams University · 2014 – 2018</p><p style="margin-top:18px">A legal foundation that shapes how I draft contracts, read labour regulations and handle disputes.</p></div><div class="cert-list rv rv-d1"><div class="cert"><div><strong>HR Course</strong><small>Egycham</small></div><em>2023</em></div><div class="cert"><div><strong>Social Insurance Course</strong><small>Top Business</small></div><em>2024</em></div><div class="cert"><div><strong>Excel Course</strong><small>Course</small></div><em>2026</em></div><div class="cert"><div><strong>Data Analysis Track</strong><small>Udacity</small></div><em>Track</em></div></div></div></section>
+<section id="abp-contact" class="contact"><div class="contact-box rv"><span class="label">Contact <span class="ar">تواصل معي</span></span><h2>Let's build something great together</h2><p class="sub">Open to HR Specialist and HR Operations opportunities. Let's talk about how I can help your team.</p><div class="links"><a href="mailto:abanoubnasser09@gmail.com" class="btn btn-primary magnetic">✉️ Email Me</a><a href="tel:+201222796956" class="btn btn-ghost magnetic">📞 Call</a><a href="https://linkedin.com/in/abanoub-nasser-56a610364" target="_blank" rel="noopener" class="btn btn-ghost magnetic">💼 LinkedIn</a></div></div></section>
+<footer>© <span id="abp-year"></span> Abanoub Nasser · HR Specialist · Cairo, Egypt</footer>
+</div>
+<script>
+(function(){var root=document.getElementById('abp');if(!root||root.dataset.init)return;root.dataset.init='1';var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var $=function(s){return root.querySelector(s)};var $$=function(s){return root.querySelectorAll(s)};
+var words=['HR Specialist','Labor Law Compliance','HR Operations Lead','HRIS & Data Expert'];var el=$('#abp-type'),wi=0,ci=0,del=false;function type(){var w=words[wi];el.textContent=del?w.substring(0,ci--):w.substring(0,ci++);var delay=del?45:95;if(!del&&ci>w.length){del=true;delay=1600}else if(del&&ci<0){del=false;ci=0;wi=(wi+1)%words.length;delay=350}setTimeout(type,delay)}if(reduce){el.textContent=words[0]}else{type()}
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.15});$$('.rv').forEach(function(n){io.observe(n)});var tl=$('#abp-timeline');if(tl){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){tl.classList.add('in');o.disconnect()}})},{threshold:.2}).observe(tl)}
+var counted=false;var statsIO=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||counted)return;counted=true;$$('.count').forEach(function(c){var to=+c.dataset.to,start=null,dur=1800;function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var eased=1-Math.pow(1-p,3);c.textContent=Math.floor(eased*to).toLocaleString('en-US');if(p<1)requestAnimationFrame(step);else c.textContent=to.toLocaleString('en-US')}requestAnimationFrame(step)})})},{threshold:.4});var statsEl=$('.stats');if(statsEl)statsIO.observe(statsEl);
+var prog=$('#abp-progress'),nav=$('#abp-nav');window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight;if(prog)prog.style.width=(h>0?(window.scrollY/h)*100:0)+'%';if(nav)nav.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+var cv=$('#abp-canvas'),ctx=cv.getContext('2d'),parts=[],W,H;function resize(){W=cv.width=root.offsetWidth;H=cv.height=root.offsetHeight}function initParts(){parts=[];var n=Math.min(70,Math.floor(W*H/20000));for(var i=0;i<n;i++){parts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,c:Math.random()>.5?'245,194,107':'45,212,191'})}}function draw(){ctx.clearRect(0,0,W,H);for(var i=0;i<parts.length;i++){var p=parts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba('+p.c+',.8)';ctx.fill();for(var j=i+1;j<parts.length;j++){var q=parts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<14000){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(255,255,255,'+(0.09*(1-d/14000))+')';ctx.stroke()}}}if(!reduce)requestAnimationFrame(draw)}resize();initParts();draw();window.addEventListener('resize',function(){resize();initParts()});
+if(window.matchMedia('(hover:hover)').matches&&!reduce){var glow=$('#abp-glow');window.addEventListener('mousemove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';glow.style.opacity=1});$$('.tilt, .stat, .card').forEach(function(card){card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*8)+'deg) rotateY('+(x*8)+'deg) translateY(-4px)'});card.addEventListener('mouseleave',function(){card.style.transform=''})});$$('.magnetic').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();var x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform='translate('+(x*.25)+'px,'+(y*.35)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})})}
+var y=$('#abp-year');if(y)y.textContent=new Date().getFullYear();
+})();
+</script>
